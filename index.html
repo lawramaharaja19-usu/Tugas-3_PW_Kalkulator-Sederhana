@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sederhana</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h2>Kalkulator Sederhana</h2>
+
+    <label>Input Bilangan 1:</label>
+    <input type="number" id="bil1" placeholder="Masukkan angka pertama">
+
+    <label>Input Bilangan 2:</label>
+    <input type="number" id="bil2" placeholder="Masukkan angka kedua">
+
+    <div class="btn-group">
+      <button onclick="hitung('+')" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z"/></svg>
+      </button>
+      <button onclick="hitung('-')" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z"/></svg>
+      </button>
+      <button onclick="hitung('*')" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+      <button onclick="hitung('/')" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 13h14v-2H5v2z"/></svg>
+      </button>
+    </div>
+
+    <h3>Output: <span id="hasil">0</span></h3>
+  </div>
+
+  <footer>
+  <p>By Lawra Lofty Maharadja ✨</p>
+</footer>
+
+</body>
+</html>
+function hitung(operator) {
+  let bil1 = parseFloat(document.getElementById("bil1").value);
+  let bil2 = parseFloat(document.getElementById("bil2").value);
+  let hasil = 0;
+
+  if (isNaN(bil1) || isNaN(bil2)) {
+    alert("Masukkan kedua bilangan terlebih dahulu!");
+    return;
+  }
+
+  switch (operator) {
+    case '+':
+      hasil = bil1 + bil2;
+      break;
+    case '-':
+      hasil = bil1 - bil2;
+      break;
+    case '*':
+      hasil = bil1 * bil2;
+      break;
+    case '/':
+      if (bil2 === 0) {
+        alert("Tidak bisa dibagi dengan nol!");
+        return;
+      }
+      hasil = bil1 / bil2;
+      break;
+  }
+
+  document.getElementById("hasil").textContent = hasil;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f8c6d8, #d3b8f5);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  background: #fff;
+  max-width: 400px;
+  margin: auto;
+  margin-top: 50px;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+h2 {
+  color: #a83279;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: 500;
+  color: #6a0572;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  border: 2px solid #d89cf6;
+  border-radius: 10px;
+  outline: none;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #b83280;
+  box-shadow: 0 0 8px #e295b9;
+}
+
+.btn-group {
+  margin: 20px 0;
+  display: flex;
+  justify-content: space-around;
+}
+
+.btn {
+  background: linear-gradient(135deg, #d895da, #b564f7);
+  border: none;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.2);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+h3 {
+  color: #7a1ea1;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+#hasil {
+  color: #e91e63;
+  font-size: 24px;
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+}
+
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 15px;
+  background: #f4d3e6;
+  color: #7a1ea1;
+  font-weight: 500;
+  border-top: 2px solid #e295b9;
+  animation: slideUp 1s ease;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 15px;
+  background: linear-gradient(90deg, #f8a1d1, #cba6f7, #f8a1d1);
+  background-size: 300% 300%;
+  color: white;
+  font-weight: 600;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  animation: gradientMove 6s infinite alternate ease-in-out, footerBounce 3s infinite ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+footer p {
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  animation: glow 2s infinite alternate;
+}
+
+/* Animasi gradasi bergerak */
+@keyframes gradientMove {
+  0% { background-position: left; }
+  100% { background-position: right; }
+}
+
+/* Efek glow teks */
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #fff, 0 0 10px #f48fb1, 0 0 15px #ba68c8; }
+  100% { text-shadow: 0 0 10px #fff, 0 0 20px #f06292, 0 0 25px #ab47bc; }
+}
+
+/* Bounce halus footer */
+@keyframes footerBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
